@@ -7,14 +7,14 @@ pub struct Point3D<T> {
     pub z: T
 }
 
-pub trait PointTrait: Add<Output = Self> + Sub<Output = Self> + Into<f64> + Copy {
+pub trait Point3DTrait: Add<Output = Self> + Sub<Output = Self> + Into<f64> + Copy {
 
 }
-impl<T: Add<Output = T> + Sub<Output = T> + Into<f64> + Copy> PointTrait for T {
+impl<T: Add<Output = T> + Sub<Output = T> + Into<f64> + Copy> Point3DTrait for T {
 
 }
 
-impl<T: PointTrait> Point3D<T>
+impl<T: Point3DTrait> Point3D<T>
 {
     pub fn new(x: T, y: T, z: T) -> Point3D<T> {
         Point3D { x, y, z }
@@ -35,7 +35,7 @@ impl<T: PointTrait> Point3D<T>
     }
 }
 
-impl<T: PointTrait> Add for Point3D<T> {
+impl<T: Point3DTrait> Add for Point3D<T> {
     type Output = Point3D<T>;
 
     fn add(self, rhs: Self) -> Self {
@@ -43,7 +43,7 @@ impl<T: PointTrait> Add for Point3D<T> {
     }
 }
 
-impl<T: PointTrait> Sub for Point3D<T> {
+impl<T: Point3DTrait> Sub for Point3D<T> {
     type Output = Self;
 
     fn sub(self, rhs: Self) -> Self {
