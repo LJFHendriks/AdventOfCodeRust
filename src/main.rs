@@ -1,4 +1,4 @@
-use std::fs::read_to_string;
+use aoc::util::input::get_input;
 use std::time::Instant;
 
 macro_rules! run {
@@ -9,10 +9,9 @@ macro_rules! run {
             use aoc::$year::$day;
             let year = stringify!($year);
             let day = stringify!($day);
-            let path = format!("input/{year}/{day}.txt");
-            let input = &read_to_string(&path).expect(&format!("File not found at {}", path));
-            let result = $day::parse(input);
             println!("{year} {day}");
+            let input = &get_input(year, day);
+            let result = $day::parse(input);
             println!("PART 1: {}", $day::part1(&result).to_string());
             println!("PART 2: {}", $day::part2(&result).to_string());
             let elapsed = instant.elapsed();
