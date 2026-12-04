@@ -23,5 +23,5 @@ macro_rules! run {
 
 fn main() {
     run!(year2025 day01, day02, day03, day04, day05, day06, day07, day08, day09);
-    run!(year2026 day01, day02, day03);
+    run!(year2026 day01, day02, day03, day04);
 }
