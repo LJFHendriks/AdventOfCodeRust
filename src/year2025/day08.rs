@@ -1,16 +1,20 @@
-use std::collections::HashSet;
 use crate::util::point3d::Point3D;
+use std::collections::HashSet;
 
 type Input = (usize, usize, usize);
 
 pub fn parse(input: &str) -> Input {
-    let points: Vec<Point3D<u32>> = input.lines().map(|line| {
-        // Map line to correct input
-        let parsed_line: Vec<_> = line.split(",").map(
-            |value| value.parse().unwrap()
-        ).collect();
-        Point3D::new(parsed_line[0], parsed_line[1], parsed_line[2])
-    }).collect();
+    let points: Vec<Point3D<u32>> = input
+        .lines()
+        .map(|line| {
+            // Map line to correct input
+            let parsed_line: Vec<_> = line
+                .split(",")
+                .map(|value| value.parse().unwrap())
+                .collect();
+            Point3D::new(parsed_line[0], parsed_line[1], parsed_line[2])
+        })
+        .collect();
 
     let mut distance_vec: Vec<(usize, usize, f64)> = Vec::new();
     for (i, point_a) in points.iter().enumerate() {
@@ -37,17 +41,12 @@ pub fn parse(input: &str) -> Input {
         }
         let mut contained_in = Vec::new();
         for (i, subset) in connected.iter().enumerate() {
-            if subset.contains(&a) {
-                contained_in.push(i);
-            }
-            else if subset.contains(&b) {
+            if subset.contains(&a) || subset.contains(&b) {
                 contained_in.push(i);
             }
         }
         match contained_in.len() {
-            0 => {
-                connected.push(HashSet::from([a, b]))
-            }
+            0 => connected.push(HashSet::from([a, b])),
             1 => {
                 connected[contained_in[0]].extend([a, b]);
             }
@@ -69,10 +68,12 @@ pub fn parse(input: &str) -> Input {
     (part1_test, part1, part2 as usize)
 }
 
-fn calculate_score(connected: &mut Vec<HashSet<usize>>) -> usize {
-    connected.sort_by_key(|a| {a.len()});
+fn calculate_score(connected: &mut [HashSet<usize>]) -> usize {
+    connected.sort_by_key(|a| a.len());
 
-    connected[connected.len()-3..].iter().fold(1, |sum, sub_set| sum * sub_set.len())
+    connected[connected.len() - 3..]
+        .iter()
+        .fold(1, |sum, sub_set| sum * sub_set.len())
 }
 
 pub fn part1_testable(input: &Input) -> usize {

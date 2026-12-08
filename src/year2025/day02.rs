@@ -1,11 +1,14 @@
 type Input = Vec<(u64, u64)>;
 
 pub fn parse(input: &str) -> Input {
-    input.split(",").map(|line| {
-        // Map line to correct input
-        let range: Vec<&str> = line.split("-").collect();
-        (range[0].parse().unwrap(), range[1].parse().unwrap())
-    }).collect()
+    input
+        .split(",")
+        .map(|line| {
+            // Map line to correct input
+            let range: Vec<&str> = line.split("-").collect();
+            (range[0].parse().unwrap(), range[1].parse().unwrap())
+        })
+        .collect()
 }
 
 pub fn part1(input: &Input) -> u64 {
@@ -46,7 +49,7 @@ fn find_invalids(max_length: u32) -> Vec<u64> {
 fn find_invalids_part_2(max_length: u32) -> Vec<u64> {
     let mut invalids = Vec::new();
     for digits in 2..=max_length {
-        for size in 1..=digits/2 {
+        for size in 1..=digits / 2 {
             let repeats = digits / size;
             if digits % size != 0 {
                 continue;
@@ -62,7 +65,10 @@ fn find_invalids_part_2(max_length: u32) -> Vec<u64> {
     invalids
 }
 
-fn sum_over_ranges(invalids: &Vec<u64>, ranges: &Input) -> u64 {
+fn sum_over_ranges(invalids: &[u64], ranges: &Input) -> u64 {
     let index = |n| invalids.binary_search(&n).unwrap_or_else(|i| i);
-    ranges.iter().flat_map(|&(start, end)| invalids[index(start)..index(end + 1)].iter()).sum()
+    ranges
+        .iter()
+        .flat_map(|&(start, end)| invalids[index(start)..index(end + 1)].iter())
+        .sum()
 }

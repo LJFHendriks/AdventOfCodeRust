@@ -39,8 +39,7 @@ pub fn parse(input: &str) -> Input {
     while let Some((remove_or_check_value, x, y)) = queue.pop_front() {
         if remove_or_check_value {
             m[x][y] = 0;
-        }
-        else {
+        } else {
             total += check_position(x, y, &m, &mut queue);
         }
     }
@@ -50,7 +49,7 @@ pub fn parse(input: &str) -> Input {
 fn check_position(
     x: usize,
     y: usize,
-    m: &Vec<Vec<u8>>,
+    m: &[Vec<u8>],
     queue: &mut VecDeque<(bool, usize, usize)>,
 ) -> u32 {
     if m[x][y] == 1
